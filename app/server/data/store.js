@@ -1,0 +1,116 @@
+// In-memory data store for hackathon demo
+// In production, replace with PostgreSQL/MongoDB
+
+const store = {
+  workers: [
+    {
+      id: 'WRK-001',
+      name: 'Rajesh Kumar',
+      phone: '9876543210',
+      email: 'rajesh@email.com',
+      aadhaar: 'XXXX-XXXX-1234',
+      city: 'Delhi',
+      zones: ['zone-1', 'zone-5'],
+      platform: 'Blinkit',
+      vehicleType: 'Two Wheeler',
+      avgDailyEarnings: 600,
+      workingHoursPerDay: 10,
+      upiId: 'rajesh@upi',
+      policyTier: 'standard',
+      policyStatus: 'active',
+      consistencyScore: 87,
+      registeredAt: '2026-03-15T10:00:00Z',
+      totalClaims: 3,
+      totalPayouts: 2400,
+      weeklyPremium: 47,
+      badges: ['early-bird', 'zone-hero', 'streak-7'],
+      workLog: [
+        { date: '2026-03-28', hoursWorked: 9.5, earnings: 580, zone: 'zone-1' },
+        { date: '2026-03-29', hoursWorked: 10, earnings: 620, zone: 'zone-5' },
+        { date: '2026-03-30', hoursWorked: 8, earnings: 500, zone: 'zone-1' },
+        { date: '2026-03-31', hoursWorked: 10.5, earnings: 650, zone: 'zone-5' },
+        { date: '2026-04-01', hoursWorked: 0, earnings: 0, zone: 'zone-1' },
+        { date: '2026-04-02', hoursWorked: 11, earnings: 700, zone: 'zone-1' },
+        { date: '2026-04-03', hoursWorked: 9, earnings: 560, zone: 'zone-5' },
+      ],
+    },
+    {
+      id: 'WRK-002',
+      name: 'Priya Sharma',
+      phone: '9876543211',
+      email: 'priya@email.com',
+      aadhaar: 'XXXX-XXXX-5678',
+      city: 'Noida',
+      zones: ['zone-2', 'zone-7'],
+      platform: 'Swiggy',
+      vehicleType: 'Two Wheeler',
+      avgDailyEarnings: 550,
+      workingHoursPerDay: 8,
+      upiId: 'priya@upi',
+      policyTier: 'premium',
+      policyStatus: 'active',
+      consistencyScore: 92,
+      registeredAt: '2026-03-10T09:00:00Z',
+      totalClaims: 2,
+      totalPayouts: 1800,
+      weeklyPremium: 72,
+      badges: ['streak-14', 'safe-rider', 'zone-hero'],
+      workLog: [
+        { date: '2026-03-28', hoursWorked: 8, earnings: 520, zone: 'zone-2' },
+        { date: '2026-03-29', hoursWorked: 8.5, earnings: 560, zone: 'zone-7' },
+        { date: '2026-03-30', hoursWorked: 7, earnings: 450, zone: 'zone-2' },
+        { date: '2026-03-31', hoursWorked: 9, earnings: 600, zone: 'zone-2' },
+        { date: '2026-04-01', hoursWorked: 8, earnings: 540, zone: 'zone-7' },
+        { date: '2026-04-02', hoursWorked: 8, earnings: 530, zone: 'zone-2' },
+        { date: '2026-04-03', hoursWorked: 7.5, earnings: 490, zone: 'zone-7' },
+      ],
+    },
+  ],
+
+  policies: {
+    basic: { id: 'basic', name: 'Basic Shield', weeklyPremium: 29, maxCoverageHours: 8, maxWeeklyPayout: 800, features: ['Rain coverage', 'Basic AQI alerts', 'Standard claim processing'] },
+    standard: { id: 'standard', name: 'Standard Guard', weeklyPremium: 49, maxCoverageHours: 16, maxWeeklyPayout: 1600, features: ['All weather coverage', 'AQI + Flood alerts', 'Priority claim processing', 'Route optimization'] },
+    premium: { id: 'premium', name: 'Premium Fortress', weeklyPremium: 79, maxCoverageHours: 30, maxWeeklyPayout: 3000, features: ['Complete disaster coverage', 'Priority everything', 'Instant payouts', 'Route optimization', 'Emergency QR', 'Dedicated support'] },
+  },
+
+  claims: [
+    { id: 'CLM-001', workerId: 'WRK-001', type: 'HEAVY_RAIN', triggerData: { rainfall_mm: 72, zone: 'zone-1' }, lostHours: 6, payoutAmount: 360, status: 'paid', autoApproved: true, createdAt: '2026-03-20T14:30:00Z', paidAt: '2026-03-20T14:30:05Z' },
+    { id: 'CLM-002', workerId: 'WRK-001', type: 'SEVERE_AQI', triggerData: { aqi: 380, zone: 'zone-5' }, lostHours: 8, payoutAmount: 480, status: 'paid', autoApproved: true, createdAt: '2026-03-25T08:00:00Z', paidAt: '2026-03-25T08:00:03Z' },
+    { id: 'CLM-003', workerId: 'WRK-002', type: 'FLOOD', triggerData: { waterLevel_cm: 45, zone: 'zone-7' }, lostHours: 10, payoutAmount: 750, status: 'paid', autoApproved: true, createdAt: '2026-03-22T16:00:00Z', paidAt: '2026-03-22T16:00:04Z' },
+    { id: 'CLM-004', workerId: 'WRK-001', type: 'EXTREME_HEAT', triggerData: { temperature: 47, zone: 'zone-1' }, lostHours: 5, payoutAmount: 300, status: 'paid', autoApproved: true, createdAt: '2026-03-28T12:00:00Z', paidAt: '2026-03-28T12:00:02Z' },
+    { id: 'CLM-005', workerId: 'WRK-002', type: 'STORM', triggerData: { windSpeed: 88, zone: 'zone-2' }, lostHours: 12, payoutAmount: 900, status: 'under_review', autoApproved: false, createdAt: '2026-04-01T10:00:00Z', paidAt: null },
+  ],
+
+  emergencyAlerts: [],
+
+  adminStats: {
+    totalWorkersInsured: 1247,
+    totalPremiumsCollected: 48750,
+    totalClaimsPaid: 32100,
+    lossRatio: 0.658,
+    avgPremiumPerWorker: 39.1,
+    weeklyGrowthRate: 0.08,
+    zonePerformance: {
+      'zone-1': { workers: 210, premiums: 8190, claims: 4900, lossRatio: 0.598, riskScore: 62 },
+      'zone-2': { workers: 185, premiums: 7215, claims: 4200, lossRatio: 0.582, riskScore: 55 },
+      'zone-3': { workers: 160, premiums: 6240, claims: 3100, lossRatio: 0.497, riskScore: 45 },
+      'zone-4': { workers: 140, premiums: 5460, claims: 4300, lossRatio: 0.788, riskScore: 78 },
+      'zone-5': { workers: 175, premiums: 6825, claims: 5100, lossRatio: 0.747, riskScore: 72 },
+      'zone-6': { workers: 130, premiums: 5070, claims: 3800, lossRatio: 0.750, riskScore: 74 },
+      'zone-7': { workers: 145, premiums: 5655, claims: 3500, lossRatio: 0.619, riskScore: 58 },
+      'zone-8': { workers: 102, premiums: 3978, claims: 3200, lossRatio: 0.804, riskScore: 80 },
+    },
+    revenueHistory: [
+      { week: 'W1 Mar', premiums: 9200, claims: 5800 },
+      { week: 'W2 Mar', premiums: 10100, claims: 6200 },
+      { week: 'W3 Mar', premiums: 11500, claims: 7900 },
+      { week: 'W4 Mar', premiums: 12800, claims: 8100 },
+      { week: 'W1 Apr', premiums: 14200, claims: 9400 },
+    ],
+  },
+
+  nextWorkerId: 3,
+  nextClaimId: 6,
+};
+
+module.exports = store;
